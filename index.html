@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chinthakula Madhu — Portfolio</title>
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <meta name="description" content="Chinthakula Madhu — Medical Representative & Sales Professional. Portfolio showcasing experience, skills, achievements and contact.">
+
+  <style>
+    /* ===========================
+       Variables & Reset
+       =========================== */
+    :root{
+      --bg:#f1f5f9;
+      --card:#ffffff;
+      --muted:#64748b;
+      --accent:#ffd369;
+      --p1:#3a6186;
+      --p2:#89253e;
+      --glass: rgba(255,255,255,0.6);
+      --radius: 14px;
+      --shadow-lg: 0 12px 30px rgba(16,24,40,0.12);
+      --shadow-sm: 0 6px 18px rgba(16,24,40,0.06);
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #eef2f7 0%, var(--bg) 100%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxw);margin:28px auto;padding:18px}
+
+    /* ===========================
+       Top navigation
+       =========================== */
+    header.topbar{
+      position:sticky;top:12px;z-index:999;
+      display:flex;justify-content:space-between;align-items:center;
+      padding:10px 18px;background:linear-gradient(90deg,var(--p1),var(--p2));
+      border-radius:12px;color:white;box-shadow:var(--shadow-lg);
+      margin:8px auto;max-width:var(--maxw);
+    }
+    .brand{display:flex;gap:10px;align-items:center;font-weight:700}
+    .brand i{font-size:1.15rem}
+    nav.topnav{display:flex;gap:14px;align-items:center}
+    nav.topnav a{color:rgba(255,255,255,0.92);font-weight:600;padding:6px 10px;border-radius:8px;transition:all .18s}
+    nav.topnav a:hover{transform:translateY(-3px);color:var(--accent)}
+    .actions{display:flex;gap:10px;align-items:center}
+    .btn-cta{background:#fff;color:var(--p1);padding:8px 12px;border-radius:10px;font-weight:700;box-shadow:var(--shadow-sm)}
+    .theme-toggle{background:transparent;border:1px solid rgba(255,255,255,0.12);padding:8px;border-radius:10px;color:white;cursor:pointer}
+
+    /* mobile */
+    @media (max-width:880px){
+      nav.topnav{display:none}
+      header.topbar{padding:10px}
+    }
+
+    /* ===========================
+       Hero
+       =========================== */
+    .hero{
+      display:grid;grid-template-columns:280px 1fr;gap:26px;align-items:center;
+      background:linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+      border-radius:18px;padding:28px;box-shadow:var(--shadow-lg);
+      backdrop-filter: blur(4px);
+    }
+    .hero-left{display:flex;justify-content:center;align-items:center;position:relative}
+    .photo-frame{width:230px;height:230px;border-radius:22px;position:relative;overflow:hidden;border:6px solid rgba(255,255,255,0.95);box-shadow:0 10px 30px rgba(0,0,0,0.18)}
+    .photo-glow{position:absolute;inset:-20%;background:linear-gradient(45deg,#ff9a9e,#fad0c4,#ffd369);filter:blur(30px);transform:scale(1.08);z-index:0;opacity:0.95}
+    .photo-frame img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
+    .hero-right{}
+    .title{font-size:2.25rem;font-weight:800;color:var(--p1);margin-bottom:6px}
+    .subtitle{font-weight:700;color:var(--p2);margin-bottom:10px}
+    .typer{font-size:1.05rem;color:#0f172a;margin-bottom:14px}
+    .lead{color:var(--muted);margin-bottom:16px}
+    .hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
+    .hero a.btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#fff;color:var(--p1);font-weight:700;box-shadow:var(--shadow-sm)}
+    .hero a.btn.secondary{background:transparent;border:1px solid rgba(15,23,42,0.06);color:#0f172a}
+    .resume-btn{background:linear-gradient(90deg,var(--p1),var(--p2));color:white;padding:10px 14px;border-radius:12px;font-weight:800;box-shadow:0 10px 24px rgba(137,37,62,0.12)}
+
+    /* ===========================
+       Stats counters
+       =========================== */
+    .stats{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .stat{flex:1;min-width:160px;background:linear-gradient(180deg,#fff,#fbfbff);padding:12px;border-radius:12px;box-shadow:var(--shadow-sm);text-align:center}
+    .stat h3{font-size:1.55rem;color:var(--p1);margin-bottom:6px}
+    .stat p{font-weight:700;color:var(--muted)}
+
+    /* ===========================
+       Main sections layout
+       =========================== */
+    .grid-2{display:grid;grid-template-columns:1fr 360px;gap:22px;margin-top:22px}
+    @media(max-width:980px){.grid-2{grid-template-columns:1fr}}
+
+    /* content card */
+    .card{background:var(--card);border-radius:12px;padding:16px;box-shadow:var(--shadow-sm)}
+    .section-title{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:800;color:var(--p1);margin-bottom:10px}
+
+    /* timeline (education & experience) */
+    .timeline{display:flex;flex-direction:column;gap:12px}
+    .timeline-item{display:flex;gap:12px;align-items:flex-start;position:relative;padding:12px;border-radius:10px;background:#fbfdff;border:1px solid rgba(15,23,42,0.03)}
+    .timeline-item .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--p1),var(--p2));margin-top:6px;flex:0 0 12px}
+    .timeline-item .meta{font-weight:700;color:#0f172a}
+    .timeline-item .time{font-size:0.85rem;color:var(--muted);margin-top:6px}
+
+    /* skills (circular) */
+    .skills-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+    .skill-circle{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;background:#fff;border-radius:12px;box-shadow:var(--shadow-sm)}
+    .skill-label{font-weight:700;color:var(--p1);font-size:0.95rem}
+
+    /* achievements */
+    .ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+    .ach-card{padding:14px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfbff);text-align:center;box-shadow:var(--shadow-sm)}
+    .ach-card h4{font-size:1.4rem;color:var(--p1);margin-bottom:6px}
+    .ach-card p{color:var(--muted);font-weight:700}
+
+    /* contact form */
+    .contact-card{display:flex;flex-direction:column;gap:10px}
+    .field{display:flex;flex-direction:column;gap:6px}
+    input[type="text"],input[type="email"],textarea{
+      padding:10px;border-radius:8px;border:1px solid rgba(15,23,42,0.06);font-size:0.95rem
+    }
+    button[type="submit"]{background:linear-gradient(90deg,var(--p1),var(--p2));color:white;padding:10px;border-radius:10px;border:0;font-weight:800;cursor:pointer}
+
+    /* footer */
+    footer.sitefoot{margin-top:26px;padding:18px;border-radius:12px;background:linear-gradient(90deg,var(--p1),var(--p2));color:white;box-shadow:var(--shadow-lg);text-align:center}
+    .socials{display:flex;justify-content:center;gap:12px;margin-top:10px}
+    .socials a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.08);color:white;font-size:1.05rem}
+
+    /* utilities */
+    .muted{color:var(--muted)}
+    .mb-8{margin-bottom:8px}
+    .mb-12{margin-bottom:12px}
+
+    @media (max-width:720px){
+      .hero{grid-template-columns:1fr; text-align:center}
+      .photo-frame{margin:0 auto}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAV -->
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <i class="fa-solid fa-user-doctor"></i>
+      <div>Chinthakula Madhu</div>
+    </div>
+
+    <nav class="topnav" role="navigation" aria-label="Main navigation">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="actions">
+      <a class="btn-cta" href="Resume.DOCX" download><i class="fa-solid fa-file-pdf"></i>&nbsp;Resume</a>
+      <button class="theme-toggle" id="themeToggle" aria-pressed="false" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <div class="container" id="hero">
+
+    <!-- HERO -->
+    <section class="hero card" aria-labelledby="hero-heading">
+      <div class="hero-left">
+        <div class="photo-frame" aria-hidden="false">
+          <div class="photo-glow" aria-hidden="true"></div>
+          <img src="madhu-photo.jpg" alt="Chinthakula Madhu — profile photo">
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="title">Chinthakula Madhu</div>
+        <div class="subtitle">Medical Representative &amp; Sales Professional</div>
+
+        <div class="typer mb-12">
+          <strong id="typeLine"></strong>
+        </div>
+
+        <p class="lead mb-12">Results-driven medical representative with a track record of exceeding sales targets, building strong doctor relationships and expanding territory revenue. Seeking roles that challenge me and let me contribute to meaningful healthcare outcomes.</p>
+
+        <div class="hero-ctas">
+          <a class="btn" href="tel:+917993581237"><i class="fa-solid fa-phone"></i> +91 79935 81237</a>
+          <a class="btn secondary" href="mailto:madhuchinnach@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+          <a class="resume-btn" href="Resume.DOCX" download><i class="fa-solid fa-download"></i> Download Resume</a>
+        </div>
+
+        <!-- quick stats -->
+        <div class="stats" aria-hidden="false">
+          <div class="stat">
+            <h3 id="counterYears">0</h3>
+            <p>Years Experience</p>
+          </div>
+          <div class="stat">
+            <h3 id="counterClients">0</h3>
+            <p>Doctors / Clients</p>
+          </div>
+          <div class="stat">
+            <h3 id="counterGrowth">0%</h3>
+            <p>Avg Sales Growth</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRID: MAIN + SIDEBAR -->
+    <div class="grid-2">
+
+      <!-- main column -->
+      <div>
+
+        <!-- ABOUT -->
+        <section id="about" class="card mb-12">
+          <div class="section-title"><i class="fa-solid fa-user-tie"></i> About & Professional Summary</div>
+          <p class="muted mb-8">Professional Summary</p>
+          <p><strong>Dynamic Medical Sales Professional</strong> with a proven ability to increase territory revenue and build trusted relationships with healthcare providers. Proficient at territory planning, product detailing, sample management and delivering measurable results—e.g., grew territory sales by <strong>25%+</strong> during tenure at prior employer.</p>
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            <div class="mb-8"><strong>Location:</strong> Hyderabad, Telangana</div>
+            <div class="mb-8"><strong>Email:</strong> madhuchinnach@gmail.com</div>
+            <div class="mb-8"><strong>Phone:</strong> +91 79935 81237</div>
+          </div>
+        </section>
+
+        <!-- EXPERIENCE TIMELINE -->
+        <section id="experience" class="card mb-12">
+          <div class="section-title"><i class="fa-solid fa-briefcase"></i> Experience</div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="dot" aria-hidden="true"></div>
+              <div>
+                <div class="meta">Medical Representative (MR) — Centaur Pharma Pvt. Ltd.</div>
+                <div class="time">June 2024 — Present</div>
+                <p class="muted">Promote pharmaceutical products to healthcare professionals, build long-term relationships with doctors and chemists, drive prescriptions, and manage territory to achieve sales targets. Key accomplishments include consistent target achievement and improved product adoption across clinics.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="dot" aria-hidden="true"></div>
+              <div>
+                <div class="meta">Territory Sales Officer (TSO) — Med Manor Organics Pvt. Ltd.</div>
+                <div class="time">Sept 2023 — May 2024</div>
+                <p class="muted">Managed distribution and sales operations across assigned territory. Collaborated with healthcare professionals and executed promotional activities to boost brand visibility. Delivered a strong quarter-on-quarter improvement in reach.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EDUCATION TIMELINE -->
+        <section id="education" class="card mb-12">
+          <div class="section-title"><i class="fa-solid fa-graduation-cap"></i> Education</div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="dot" aria-hidden="true"></div>
+              <div>
+                <div class="meta">Bachelor of Commerce (B.Com) — VIGNAN Degree College</div>
+                <div class="time">2020 — 2023 • 63%</div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="dot" aria-hidden="true"></div>
+              <div>
+                <div class="meta">Intermediate — Sneha Junior College, Ramayampet</div>
+                <div class="time">2018 — 2020 • 51%</div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="dot" aria-hidden="true"></div>
+              <div>
+                <div class="meta">Secondary School Certificate (SSC) — ZPHS High School, Kalvakunta</div>
+                <div class="time">2017 — 2018 • 72%</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+        <section id="achievements" class="card mb-12">
+          <div class="section-title"><i class="fa-solid fa-trophy"></i> Achievements & Certifications</div>
+          <div class="ach-grid">
+            <div class="ach-card">
+              <i class="fa-solid fa-chart-line" aria-hidden="true" style="font-size:22px;color:var(--p2)"></i>
+              <h4>+25%</h4>
+              <p>Territory sales growth in initial months</p>
+            </div>
+            <div class="ach-card">
+              <i class="fa-solid fa-handshake" style="font-size:22px;color:var(--p2)"></i>
+              <h4>50+</h4>
+              <p>Doctors & clients engaged</p>
+            </div>
+            <div class="ach-card">
+              <i class="fa-solid fa-medal" style="font-size:22px;color:var(--p2)"></i>
+              <h4>Top Performer</h4>
+              <p>Recognized Q1 2024</p>
+            </div>
+            <div class="ach-card">
+              <i class="fa-solid fa-certificate" style="font-size:22px;color:var(--p2)"></i>
+              <h4>Certifications</h4>
+              <p>Pharma Sales • Communication • Negotiation</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- sidebar column -->
+      <aside>
+
+        <!-- Skills -->
+        <div class="card mb-12">
+          <div class="section-title"><i class="fa-solid fa-gears"></i> Skills</div>
+          <div class="skills-wrap mb-12" id="skillsWrap">
+            <!-- Circular skill SVGs will be injected by JS -->
+            <div class="skill-circle">
+              <svg width="96" height="96" viewBox="0 0 100 100"><defs></defs>
+                <circle cx="50" cy="50" r="40" stroke="#e6eef6" stroke-width="12" fill="none"></circle>
+                <circle id="c1" cx="50" cy="50" r="40" stroke="#3a6186" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="0 251.2" transform="rotate(-90 50 50)"></circle>
+                <text x="50" y="54" text-anchor="middle" font-size="14" fill="#0f172a" font-weight="700">0%</text>
+              </svg>
+              <div class="skill-label">Pharmaceutical Sales</div>
+            </div>
+
+            <div class="skill-circle">
+              <svg width="96" height="96" viewBox="0 0 100 100"><defs></defs>
+                <circle cx="50" cy="50" r="40" stroke="#e6eef6" stroke-width="12" fill="none"></circle>
+                <circle id="c2" cx="50" cy="50" r="40" stroke="#3a6186" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="0 251.2" transform="rotate(-90 50 50)"></circle>
+                <text x="50" y="54" text-anchor="middle" font-size="14" fill="#0f172a" font-weight="700">0%</text>
+              </svg>
+              <div class="skill-label">Territory Mgmt</div>
+            </div>
+
+            <div class="skill-circle">
+              <svg width="96" height="96" viewBox="0 0 100 100"><defs></defs>
+                <circle cx="50" cy="50" r="40" stroke="#e6eef6" stroke-width="12" fill="none"></circle>
+                <circle id="c3" cx="50" cy="50" r="40" stroke="#3a6186" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="0 251.2" transform="rotate(-90 50 50)"></circle>
+                <text x="50" y="54" text-anchor="middle" font-size="14" fill="#0f172a" font-weight="700">0%</text>
+              </svg>
+              <div class="skill-label">Doctor Relations</div>
+            </div>
+
+            <div class="skill-circle">
+              <svg width="96" height="96" viewBox="0 0 100 100"><defs></defs>
+                <circle cx="50" cy="50" r="40" stroke="#e6eef6" stroke-width="12" fill="none"></circle>
+                <circle id="c4" cx="50" cy="50" r="40" stroke="#3a6186" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="0 251.2" transform="rotate(-90 50 50)"></circle>
+                <text x="50" y="54" text-anchor="middle" font-size="14" fill="#0f172a" font-weight="700">0%</text>
+              </svg>
+              <div class="skill-label">Negotiation</div>
+            </div>
+          </div>
+
+          <div class="section-title mb-8"><i class="fa-solid fa-user-friends"></i> Soft Skills</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div><strong>Communication</strong> — Excellent</div>
+            <div><strong>Teamwork</strong> — Strong</div>
+            <div><strong>Adaptability</strong> — High</div>
+            <div><strong>Leadership</strong> — Emerging</div>
+          </div>
+        </div>
+
+        <!-- Languages -->
+        <div class="card mb-12">
+          <div class="section-title"><i class="fa-solid fa-language"></i> Languages</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div><strong>Telugu</strong> — Native</div>
+            <div><strong>Hindi</strong> — Professional</div>
+            <div><strong>English</strong> — Professional</div>
+          </div>
+        </div>
+
+        <!-- Contact card (sidebar) -->
+        <div class="card">
+          <div class="section-title"><i class="fa-solid fa-phone"></i> Contact</div>
+          <div class="contact-card">
+            <div class="field"><label>Phone</label><div class="muted">+91 79935 81237</div></div>
+            <div class="field"><label>Email</label><div class="muted">madhuchinnach@gmail.com</div></div>
+            <div class="field"><label>Location</label><div class="muted">Hyderabad, Telangana</div></div>
+            <div style="margin-top:8px">
+              <a class="btn" href="mailto:madhuchinnach@gmail.com"><i class="fa-solid fa-envelope"></i> Send Email</a>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- CONTACT FORM -->
+    <section id="contact" class="card" style="margin-top:20px">
+      <div class="section-title"><i class="fa-solid fa-paper-plane"></i> Get in touch</div>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px">
+        <form id="contactForm" class="contact-card" onsubmit="return handleSubmit(event)" novalidate>
+          <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" required placeholder="Your full name"></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div>
+          <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" required placeholder="How can I help?"></textarea></div>
+          <div><button type="submit">Send message</button></div>
+        </form>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="card" style="padding:14px">
+            <h4 style="margin-bottom:8px">Follow</h4>
+            <div class="socials">
+              <a href="https://www.facebook.com/yourusername" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://www.instagram.com/madhu_chinthakula_" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.linkedin.com/in/yourusername" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 style="margin-bottom:8px">Quick facts</h4>
+            <ul style="color:var(--muted);line-height:1.6">
+              <li>Open to immediate joinings and field roles</li>
+              <li>Available for relocation within India</li>
+              <li>Prefer: Medical Sales, Territory Management roles</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="sitefoot">
+      <div>© <strong>Chinthakula Madhu</strong> — Medical Representative • Hyderabad</div>
+      <div class="socials" style="margin-top:10px">
+        <a href="https://www.facebook.com/yourusername" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/madhu_chinthakula_" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/yourusername" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Back to top -->
+  <button id="backTop" title="Back to top" style="position:fixed;right:18px;bottom:18px;background:linear-gradient(90deg,var(--p1),var(--p2));color:white;border:0;padding:10px 12px;border-radius:999px;display:none;cursor:pointer;box-shadow:var(--shadow-lg)"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- ===========================
+       Scripts: typing, counters, skills, theme, contact
+       =========================== -->
+  <script>
+    // Smooth scrolling for header links
+    document.querySelectorAll('nav.topnav a').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const id = a.getAttribute('href');
+        document.querySelector(id).scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    // Typing effect
+    const words = ["Medical Representative","Sales Professional","Pharma Specialist"];
+    let idx = 0, pos = 0, forward = true;
+    const typeEl = document.getElementById('typeLine');
+    function typer(){
+      const w = words[idx];
+      if(forward){
+        pos++;
+        typeEl.textContent = w.slice(0,pos);
+        if(pos === w.length){ forward=false; setTimeout(typer,1200); return;}
+      } else {
+        pos--;
+        typeEl.textContent = w.slice(0,pos);
+        if(pos === 0){ forward=true; idx=(idx+1)%words.length; setTimeout(typer,300); return;}
+      }
+      setTimeout(typer,80);
+    }
+    typer();
+
+    // Animated counters
+    function animateCounter(el, end, suffix=''){
+      let start=0; const dur=1500; const stepTime= Math.abs(Math.floor(dur/end));
+      const timer = setInterval(()=>{
+        start += 1;
+        el.textContent = start + suffix;
+        if(start >= end) clearInterval(timer);
+      }, Math.max(10, stepTime));
+    }
+    // when visible, trigger counters once
+    const countersTriggered = {val:false};
+    function checkCounters(){
+      const cont = document.getElementById('counterYears');
+      const rect = cont.getBoundingClientRect();
+      if(!countersTriggered.val && rect.top < window.innerHeight){
+        countersTriggered.val=true;
+        animateCounter(document.getElementById('counterYears'), 3); // example 3 years
+        animateCounter(document.getElementById('counterClients'), 55);
+        animateCounter(document.getElementById('counterGrowth'), 25, '%');
+      }
+    }
+    window.addEventListener('scroll', checkCounters);
+    document.addEventListener('DOMContentLoaded', checkCounters);
+
+    // Skill circles animation (SVG stroke-dasharray)
+    const circumference = 2 * Math.PI * 40; // r=40 -> circumference ~ 251.2
+    function setCircleProgress(id, percent){
+      const circle = document.getElementById(id);
+      const offset = circumference * (1 - percent/100);
+      if(circle) circle.style.strokeDasharray = (circumference - offset) + ' ' + circumference;
+      // update inner text
+      const parent = circle.parentElement;
+      const text = parent.querySelector('text');
+      if(text) text.textContent = Math.round(percent) + '%';
+    }
+    // On scroll into view animate skill fills
+    function showSkills(){
+      const skillsWrap = document.getElementById('skillsWrap');
+      const rect = skillsWrap.getBoundingClientRect();
+      if(rect.top < window.innerHeight - 80){
+        // desired skill percentages:
+        setCircleProgress('c1', 90);
+        setCircleProgress('c2', 85);
+        setCircleProgress('c3', 88);
+        setCircleProgress('c4', 80);
+        window.removeEventListener('scroll', showSkills);
+      }
+    }
+    window.addEventListener('scroll', showSkills);
+    document.addEventListener('DOMContentLoaded', showSkills);
+
+    // Dark / Light theme toggle (simple)
+    const themeToggle = document.getElementById('themeToggle');
+    let dark = false;
+    function applyDark(d){
+      if(d){
+        document.documentElement.style.setProperty('--bg','#0b1220');
+        document.body.style.background = 'linear-gradient(180deg,#071028,#0b1220)';
+        document.body.style.color = '#e6eef6';
+        document.querySelectorAll('.card').forEach(c=>c.style.background='rgba(255,255,255,0.04)');
+        document.querySelectorAll('.photo-frame').forEach(f=>f.style.borderColor='rgba(255,255,255,0.06)');
+      } else {
+        document.documentElement.style.setProperty('--bg','#f1f5f9');
+        document.body.style.background = 'linear-gradient(180deg,#eef2f7 0%, var(--bg) 100%)';
+        document.body.style.color = '#0f172a';
+        document.querySelectorAll('.card').forEach(c=>c.style.background='var(--card)');
+        document.querySelectorAll('.photo-frame').forEach(f=>f.style.borderColor='rgba(255,255,255,0.95)');
+      }
+    }
+    themeToggle.addEventListener('click', ()=>{
+      dark = !dark;
+      applyDark(dark);
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      themeToggle.innerHTML = dark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+    });
+
+    // Back to top button
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      backTop.style.display = window.scrollY > 450 ? 'flex' : 'none';
+    });
+    backTop.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+
+    // Contact form handler (client-side only)
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      if(!name || !email || !msg){ alert('Please fill all fields'); return false;}
+      // Simple fake send (replace with actual endpoint if needed)
+      alert('Thank you, '+name+'! Message sent (demo). Please connect via email: madhuchinnach@gmail.com');
+      e.target.reset();
+      return false;
+    }
+
+    // Mobile nav fallback: simple smooth scroller for header links if present
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        if(id.length>1){
+          e.preventDefault();
+          const el = document.querySelector(id);
+          if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    // Init small things on load
+    document.addEventListener('DOMContentLoaded', ()=>{
+      // set initial small svg stroke-dasharray to 0
+      ['c1','c2','c3','c4'].forEach(id=>{
+        const c = document.getElementById(id);
+        if(c) c.style.strokeDasharray = '0 251.2';
+      });
+      checkCounters();
+      showSkills();
+    });
+  </script>
+</body>
+</html>
